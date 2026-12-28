@@ -60,19 +60,36 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <section id="portfolio"><div class="wrap">
 <div class="head"><div><div class="tag">Selected work</div><h2>Dự án &<br>năng lực triển khai.</h2></div><p class="lead">Khám phá các nhóm dự án tiêu biểu của NAM MEDIA — từ livestream, sự kiện đến cưới hỏi và sản xuất hình ảnh.</p></div>
 <style>
-.portfolio-category{margin:34px 0 14px;display:flex;align-items:center;gap:14px}
+.portfolio-category{margin:38px 0 15px;display:flex;align-items:center;gap:14px;scroll-margin-top:100px}
 .portfolio-category h3{font-size:19px;margin:0;white-space:nowrap}
 .portfolio-category span{height:1px;background:var(--line);flex:1}
-.portfolio-grid figure{transition:transform .25s,border-color .25s}
+.portfolio-grid figure{transition:transform .25s,border-color .25s;cursor:zoom-in}
 .portfolio-grid figure:hover{transform:translateY(-4px);border-color:rgba(217,184,117,.55)}
+.portfolio-intro{color:var(--muted);font-size:14px;max-width:760px;margin:-12px 0 25px}
+.portfolio-nav{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}
+.portfolio-nav a{border:1px solid var(--line);border-radius:30px;padding:8px 14px;color:#d9dde4;font-size:12px}
+.portfolio-nav a:hover{border-color:var(--gold);color:var(--gold2)}
+.portfolio-cta{margin-top:42px;padding:25px 28px;border:1px solid rgba(217,184,117,.25);border-radius:16px;background:linear-gradient(120deg,rgba(217,184,117,.09),rgba(255,255,255,.02));display:flex;align-items:center;justify-content:space-between;gap:20px}
+.portfolio-cta p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.portfolio-cta strong{font-size:18px}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1100px,92vw);max-height:82vh;object-fit:contain;border-radius:8px}
+.lightbox button{position:absolute;top:18px;right:22px;border:1px solid rgba(255,255,255,.35);background:#171a20;color:white;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+.lightbox p{position:absolute;bottom:14px;color:#fff;font-size:13px;text-align:center}
+@media(max-width:560px){.portfolio-cta{display:block}.portfolio-cta .btn{margin-top:16px}.portfolio-category h3{font-size:16px}.lightbox{padding:12px}}
 </style>
-<div class="portfolio-category"><h3>Livestream & sản xuất chương trình</h3><span></span></div>
+<p class="portfolio-intro">Mỗi hình ảnh là một phần trong quy trình làm việc thực tế — từ chuẩn bị thiết bị, phối hợp nhân sự đến ghi hình và bàn giao sản phẩm.</p>
+<nav class="portfolio-nav" aria-label="Đi đến nhóm dự án">
+<a href="#portfolio-live">Livestream</a><a href="#portfolio-event">Sự kiện</a><a href="#portfolio-wedding">Cưới & Hội Thánh</a><a href="#portfolio-design">Thiết kế</a>
+</nav>
+<div class="portfolio-category" id="portfolio-live"><h3>Livestream & sản xuất chương trình</h3><span></span></div>
 <div class="portfolio-grid">
 <figure><img src="assets/livestream-control.webp" alt="Đội ngũ vận hành hệ thống livestream"><figcaption><b>Điều khiển livestream</b><span>Vận hành hình ảnh và hệ thống phát sóng</span></figcaption></figure>
 <figure><img src="assets/camera-setup.webp" alt="Hệ thống máy quay chuyên dụng"><figcaption><b>Hệ thống camera</b><span>Thiết lập góc máy và thiết bị ghi hình</span></figcaption></figure>
 <figure><img src="assets/media-operator.webp" alt="Nhân sự kỹ thuật media"><figcaption><b>Nhân sự kỹ thuật</b><span>Phối hợp tác nghiệp tại hiện trường</span></figcaption></figure>
 </div>
-<div class="portfolio-category"><h3>Sự kiện & hậu trường</h3><span></span></div>
+<div class="portfolio-category" id="portfolio-event"><h3>Sự kiện & hậu trường</h3><span></span></div>
 <div class="portfolio-grid">
 <figure><img src="DJI_20260918143436_0560_D.JPG" alt="Tư liệu sự kiện NAM MEDIA"><figcaption><b>Tư liệu sự kiện 01</b><span>Hình ảnh tác nghiệp thực tế</span></figcaption></figure>
 <figure><img src="DJI_20260918143441_0561_D.JPG" alt="Tư liệu sự kiện NAM MEDIA"><figcaption><b>Tư liệu sự kiện 02</b><span>Góc nhìn hiện trường và không gian chương trình</span></figcaption></figure>
@@ -81,17 +98,39 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <figure><img src="assets/team-at-work.webp" alt="Đội ngũ NAM MEDIA đang làm việc"><figcaption><b>Đội ngũ tác nghiệp</b><span>Phối hợp triển khai dự án</span></figcaption></figure>
 <figure><img src="assets/drone-operation.webp" alt="Vận hành flycam"><figcaption><b>Ghi hình trên không</b><span>Góc máy flycam và hình ảnh không gian</span></figcaption></figure>
 </div>
-<div class="portfolio-category"><h3>Cưới hỏi & chương trình Hội Thánh</h3><span></span></div>
+<div class="portfolio-category" id="portfolio-wedding"><h3>Cưới hỏi & chương trình Hội Thánh</h3><span></span></div>
 <div class="portfolio-grid">
 <figure><img src="assets/wedding-filming.webp" alt="Tác nghiệp ghi hình lễ cưới"><figcaption><b>Phóng sự cưới</b><span>Ghi lại những khoảnh khắc ngày vui</span></figcaption></figure>
 <figure><img src="assets/wedding-ceremony.webp" alt="Khoảnh khắc lễ cưới"><figcaption><b>Lễ cưới</b><span>Hình ảnh và cảm xúc trong ngày trọng đại</span></figcaption></figure>
 <figure><img src="assets/church-filming.webp" alt="Quay phim chương trình tại nhà thờ"><figcaption><b>Chương trình Hội Thánh</b><span>Ghi hình chương trình và sự kiện cộng đồng</span></figcaption></figure>
 </div>
-<div class="portfolio-category"><h3>Thiết kế & nhận diện truyền thông</h3><span></span></div>
+<div class="portfolio-category" id="portfolio-design"><h3>Thiết kế & nhận diện truyền thông</h3><span></span></div>
 <div class="portfolio-grid">
 <figure><img src="assets/brand-banner.webp" alt="Thiết kế banner và nhận diện"><figcaption><b>Thiết kế truyền thông</b><span>Banner, hình ảnh và ấn phẩm thương hiệu</span></figcaption></figure>
 </div>
+</div>
+<div class="portfolio-cta"><div><strong>Bạn đang chuẩn bị một chương trình?</strong><p>NAM MEDIA sẵn sàng tư vấn giải pháp hình ảnh, livestream và tổ chức sự kiện phù hợp.</p></div><a class="btn btn-gold" href="https://zalo.me/0907450035" target="_blank" rel="noopener">TRAO ĐỔI DỰ ÁN ↗</a></div>
 </div></section>
+<div class="lightbox" id="portfolioLightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh dự án"><button type="button" aria-label="Đóng ảnh">×</button><img alt=""><p></p></div>
+<script>
+(function(){
+ const box=document.getElementById('portfolioLightbox');
+ if(!box)return;
+ const preview=box.querySelector('img'),caption=box.querySelector('p'),close=box.querySelector('button');
+ document.querySelectorAll('#portfolio .portfolio-grid figure').forEach(function(card){
+  const img=card.querySelector('img');
+  card.addEventListener('click',function(){
+   preview.src=img.src;preview.alt=img.alt;
+   caption.textContent=(card.querySelector('b')?.textContent||'')+' — '+(card.querySelector('span')?.textContent||'');
+   box.classList.add('open');document.body.style.overflow='hidden';close.focus();
+  });
+ });
+ function hide(){box.classList.remove('open');preview.removeAttribute('src');document.body.style.overflow='';}
+ close.addEventListener('click',hide);
+ box.addEventListener('click',function(e){if(e.target===box)hide();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+})();
+</script>
 
 <section id="about"><div class="wrap about"><div class="about-pic" role="img" aria-label="Không gian sản xuất video"></div><div><div class="tag">About us</div><h2>Chỉn chu trong từng khung hình. Tận tâm trong từng sự kiện.</h2><p>NAM MEDIA & EVENT là đơn vị cung cấp dịch vụ sản xuất hình ảnh, truyền thông và tổ chức sự kiện. Chúng tôi chú trọng chất lượng, tính sáng tạo và sự phối hợp chuyên nghiệp để mỗi dự án đều được triển khai hiệu quả.</p><div class="stats"><div><strong>360°</strong><small>Giải pháp truyền thông</small></div><div><strong>4K</strong><small>Tư duy chất lượng hình ảnh</small></div><div><strong>1:1</strong><small>Đồng hành từng dự án</small></div></div></div></div></section>
 
