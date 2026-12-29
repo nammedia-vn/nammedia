@@ -254,63 +254,105 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 })();
 </script>
 
+<style>
+.cms-service-group{margin:22px 0 34px}
+.cms-service-trigger{width:100%;display:flex;align-items:center;gap:18px;text-align:left;padding:18px 20px;border:1px solid rgba(217,184,117,.28);border-radius:15px;background:linear-gradient(120deg,#171c26,#10141b);color:var(--text);cursor:pointer}
+.cms-service-trigger:hover{border-color:var(--gold)}
+.cms-service-trigger img{width:86px;height:68px;object-fit:cover;border-radius:9px}
+.cms-service-trigger strong{display:block;font-size:17px}
+.cms-service-trigger small{display:block;color:var(--muted);margin-top:4px}
+.cms-service-trigger .cms-count{margin-left:auto;color:var(--gold2);font-size:12px;white-space:nowrap}
+.cms-service-projects{display:none;padding:18px 0 4px 22px}
+.cms-service-group.open .cms-service-projects{display:block}
+.cms-service-group.open .cms-service-trigger{border-color:var(--gold)}
+.cms-service-projects .portfolio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.cms-service-projects .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-service-projects{padding-left:0}}
+@media(max-width:480px){.cms-service-projects .portfolio-grid{grid-template-columns:1fr}.cms-service-trigger img{width:68px;height:58px}}
+</style>
 <script>
 (function(){
  const services=[
-  ['photography','Chụp ảnh'],['videography','Quay phim'],['livestream','Livestream'],
-  ['events','Tổ chức sự kiện'],['design','Thiết kế'],['digital-media','Digital Media']
+  ['photography','01. Chụp ảnh','assets/wedding-ceremony.webp'],
+  ['videography','02. Quay phim','assets/church-filming.webp'],
+  ['livestream','03. Livestream','assets/livestream-control.webp'],
+  ['events','04. Tổ chức sự kiện','assets/audio-setup.webp'],
+  ['design','05. Thiết kế','assets/brand-banner.webp'],
+  ['digital-media','06. Digital Media','assets/media-operator.webp']
  ];
  const grid=document.getElementById('cms-project-grid');
  if(!grid)return;
- const assetUrl=(value)=>{
+ const assetUrl=value=>{
   if(!value)return '';
-  const clean=String(value).replace(/^\/+/, '');
-  return new URL(clean,window.location.href).href;
+  return new URL(String(value).replace(/^\\/+/,''),window.location.href).href;
  };
- const escapeText=(value)=>String(value||'');
- const all=services.map(async ([slug,label])=>{
+ const fetchGroups=services.map(async ([slug,label,cover])=>{
   try{
    const response=await fetch(new URL('content/projects/'+slug+'.json',window.location.href),{cache:'no-store'});
-   if(!response.ok)return [];
+   if(!response.ok)return {slug,label,cover,projects:[]};
    const data=await response.json();
-   return (Array.isArray(data.projects)?data.projects:[])
+   const projects=(Array.isArray(data.projects)?data.projects:[])
     .filter(project=>project.published!==false)
-    .map(project=>({...project,_service:label,_slug:slug}));
-  }catch(error){console.warn('[NAM MEDIA PROJECTS]',slug,error);return [];}
+    .sort((a,b)=>Number(a.order||0)-Number(b.order||0));
+   return {slug,label,cover,projects};
+  }catch(error){console.warn('[NAM MEDIA PROJECTS]',slug,error);return {slug,label,cover,projects:[]};}
  });
- Promise.all(all).then(groups=>{
-  const projects=groups.flat().sort((a,b)=>Number(a.order||0)-Number(b.order||0));
+ Promise.all(fetchGroups).then(groups=>{
   grid.replaceChildren();
-  if(!projects.length){
+  const available=groups.filter(group=>group.projects.length);
+  if(!available.length){
    const empty=document.createElement('p');empty.className='project-empty';
    empty.textContent='Chưa có dự án nào được xuất bản. Hãy thêm dự án trong CMS và bật Hiển thị trên website.';
    grid.appendChild(empty);return;
   }
-  projects.forEach(project=>{
-   const figure=document.createElement('figure');
-   const img=document.createElement('img');
-   img.src=assetUrl(project.cover||((project.gallery||[])[0]||''));
-   img.alt=project.title||'Dự án NAM MEDIA';
-   img.loading='lazy';
-   const caption=document.createElement('figcaption');
-   const title=document.createElement('b');title.textContent=project.title||'Dự án NAM MEDIA';
-   const desc=document.createElement('span');desc.textContent=project.description||project._service;
-   const meta=document.createElement('div');meta.className='project-meta';
-   meta.textContent=[project._service,project.client,project.date].filter(Boolean).join(' · ');
-   caption.append(title,desc,meta);
-   const gallery=(Array.isArray(project.gallery)?project.gallery:[]).filter(Boolean);
-   if(gallery.length>1){
-    const thumbs=document.createElement('div');thumbs.className='project-gallery';
-    gallery.slice(0,6).forEach(path=>{
-     const thumb=document.createElement('img');thumb.src=assetUrl(path);thumb.alt=project.title||'Ảnh dự án';thumb.loading='lazy';
-     thumb.addEventListener('click',event=>{event.stopPropagation();openLightbox(thumb.src,project.title||'');});
-     thumbs.appendChild(thumb);
-    });
-    caption.appendChild(thumbs);
-   }
-   figure.append(img,caption);
-   figure.addEventListener('click',()=>openLightbox(img.src,project.title||''));
-   grid.appendChild(figure);
+  available.forEach(group=>{
+   const section=document.createElement('section');
+   section.className='cms-service-group';
+   const trigger=document.createElement('button');
+   trigger.type='button';trigger.className='cms-service-trigger';
+   trigger.setAttribute('aria-expanded','false');
+   const cover=document.createElement('img');
+   cover.src=assetUrl(group.projects[0].cover||group.cover);cover.alt=group.label;cover.loading='lazy';
+   const name=document.createElement('span');
+   const title=document.createElement('strong');title.textContent=group.label;
+   const sub=document.createElement('small');sub.textContent='Xem các dự án đã thực hiện thuộc dịch vụ này';
+   name.append(title,sub);
+   const count=document.createElement('span');count.className='cms-count';
+   count.textContent=group.projects.length+' dự án  ＋';
+   trigger.append(cover,name,count);
+   const panel=document.createElement('div');panel.className='cms-service-projects';
+   const projectGrid=document.createElement('div');projectGrid.className='portfolio-grid';
+   group.projects.forEach(project=>{
+    const figure=document.createElement('figure');
+    const img=document.createElement('img');
+    img.src=assetUrl(project.cover||((project.gallery||[])[0]||''));
+    img.alt=project.title||'Dự án NAM MEDIA';img.loading='lazy';
+    const caption=document.createElement('figcaption');
+    const projectTitle=document.createElement('b');projectTitle.textContent=project.title||'Dự án NAM MEDIA';
+    const desc=document.createElement('span');desc.textContent=project.description||group.label;
+    const meta=document.createElement('div');meta.className='project-meta';
+    meta.textContent=[project.client,project.date].filter(Boolean).join(' · ');
+    caption.append(projectTitle,desc,meta);
+    const gallery=(Array.isArray(project.gallery)?project.gallery:[]).filter(Boolean);
+    if(gallery.length){
+     const thumbs=document.createElement('div');thumbs.className='project-gallery';
+     gallery.slice(0,6).forEach(path=>{
+      const thumb=document.createElement('img');thumb.src=assetUrl(path);thumb.alt=project.title||'Ảnh dự án';thumb.loading='lazy';
+      thumb.addEventListener('click',event=>{event.stopPropagation();openLightbox(thumb.src,project.title||'');});
+      thumbs.appendChild(thumb);
+     });
+     caption.appendChild(thumbs);
+    }
+    figure.append(img,caption);
+    figure.addEventListener('click',()=>openLightbox(img.src,project.title||''));
+    projectGrid.appendChild(figure);
+   });
+   panel.appendChild(projectGrid);
+   trigger.addEventListener('click',()=>{
+    const opened=section.classList.toggle('open');
+    trigger.setAttribute('aria-expanded',String(opened));
+    count.textContent=group.projects.length+' dự án  '+(opened?'−':'＋');
+   });
+   section.append(trigger,panel);grid.appendChild(section);
   });
  }).catch(error=>{console.error(error);grid.textContent='Không thể tải dữ liệu dự án lúc này.';});
  function openLightbox(src,title){
