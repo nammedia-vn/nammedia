@@ -264,7 +264,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  if(!grid)return;
  const assetUrl=(value)=>{
   if(!value)return '';
-  const clean=String(value).replace(/^\\/+/, '');
+  const clean=String(value).replace(/^\/+/, '');
   return new URL(clean,window.location.href).href;
  };
  const escapeText=(value)=>String(value||'');
