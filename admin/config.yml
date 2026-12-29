@@ -1,0 +1,42 @@
+backend:
+  name: github
+  repo: nammedia-vn/nammedia
+  branch: main
+  auth_type: additions
+  base_url: https://SETUP-CLOUDFLARE-WORKER-URL
+
+media_folder: assets/portfolio
+public_folder: /assets/portfolio
+
+site_url: https://nammedia-vn.github.io/nammedia/
+display_url: https://nammedia-vn.github.io/nammedia/
+locale: vi
+
+collections:
+  - name: website
+    label: Nội dung website
+    files:
+      - name: main
+        label: Trang chủ & thông tin chung
+        file: content/site.json
+        format: json
+        fields:
+          - { label: Tên thương hiệu, name: brand, widget: string }
+          - { label: Tiêu đề chính, name: hero_title, widget: string }
+          - { label: Tiêu đề nhấn mạnh, name: hero_highlight, widget: string }
+          - { label: Mô tả trang chủ, name: hero_description, widget: text }
+          - { label: Ảnh banner, name: hero_image, widget: image, required: false }
+          - { label: Hotline, name: phone, widget: string }
+          - { label: Zalo URL, name: zalo_url, widget: string }
+          - { label: Facebook URL, name: facebook_url, widget: string }
+          - { label: Địa chỉ, name: address, widget: string }
+          - label: Dịch vụ
+            name: services
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Tên dịch vụ, name: title, widget: string }
+              - { label: Nhóm tiếng Anh, name: category, widget: string }
+              - { label: Mô tả, name: description, widget: text }
+              - { label: Ảnh, name: image, widget: image }
+              - { label: Thứ tự, name: order, widget: number, value_type: int }
