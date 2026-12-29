@@ -51,7 +51,7 @@ collections:
         file: content/projects/photography.json
         format: json
         media_folder: assets/portfolio/photography
-        public_folder: /assets/portfolio/photography
+        public_folder: /content/projects/assets/portfolio/photography
         fields:
           - label: Danh sách dự án
             name: projects
@@ -79,7 +79,7 @@ collections:
         file: content/projects/videography.json
         format: json
         media_folder: assets/portfolio/videography
-        public_folder: /assets/portfolio/videography
+        public_folder: /content/projects/assets/portfolio/videography
         fields:
           - label: Danh sách dự án
             name: projects
@@ -107,7 +107,7 @@ collections:
         file: content/projects/livestream.json
         format: json
         media_folder: assets/portfolio/livestream
-        public_folder: /assets/portfolio/livestream
+        public_folder: /content/projects/assets/portfolio/livestream
         fields:
           - label: Danh sách dự án
             name: projects
@@ -135,7 +135,7 @@ collections:
         file: content/projects/events.json
         format: json
         media_folder: assets/portfolio/events
-        public_folder: /assets/portfolio/events
+        public_folder: /content/projects/assets/portfolio/events
         fields:
           - label: Danh sách dự án
             name: projects
@@ -163,7 +163,7 @@ collections:
         file: content/projects/design.json
         format: json
         media_folder: assets/portfolio/design
-        public_folder: /assets/portfolio/design
+        public_folder: /content/projects/assets/portfolio/design
         fields:
           - label: Danh sách dự án
             name: projects
@@ -191,7 +191,7 @@ collections:
         file: content/projects/digital-media.json
         format: json
         media_folder: assets/portfolio/digital-media
-        public_folder: /assets/portfolio/digital-media
+        public_folder: /content/projects/assets/portfolio/digital-media
         fields:
           - label: Danh sách dự án
             name: projects
