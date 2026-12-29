@@ -40,3 +40,173 @@ collections:
               - { label: Mô tả, name: description, widget: text }
               - { label: Ảnh, name: image, widget: image }
               - { label: Thứ tự, name: order, widget: number, value_type: int }
+
+# Quản lý Portfolio theo 6 nhóm dịch vụ
+
+  - name: projects_photography
+    label: 01. Chụp ảnh – Dự án
+    files:
+      - name: photography
+        label: Danh sách dự án 01. Chụp ảnh
+        file: content/projects/photography.json
+        format: json
+        media_folder: assets/portfolio/photography
+        public_folder: /assets/portfolio/photography
+        fields:
+          - label: Danh sách dự án
+            name: projects
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Tên dự án, name: title, widget: string }
+              - { label: Khách hàng / chương trình, name: client, widget: string, required: false }
+              - { label: Ngày thực hiện, name: date, widget: datetime, required: false, time_format: false }
+              - { label: Mô tả dự án, name: description, widget: text }
+              - { label: Ảnh đại diện, name: cover, widget: image }
+              - label: Album hình ảnh
+                name: gallery
+                widget: list
+                required: false
+                field: { label: Hình ảnh, name: image, widget: image }
+              - { label: Thứ tự hiển thị, name: order, widget: number, value_type: int, default: 1 }
+              - { label: Hiển thị trên website, name: published, widget: boolean, default: true }
+
+  - name: projects_videography
+    label: 02. Quay phim – Dự án
+    files:
+      - name: videography
+        label: Danh sách dự án 02. Quay phim
+        file: content/projects/videography.json
+        format: json
+        media_folder: assets/portfolio/videography
+        public_folder: /assets/portfolio/videography
+        fields:
+          - label: Danh sách dự án
+            name: projects
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Tên dự án, name: title, widget: string }
+              - { label: Khách hàng / chương trình, name: client, widget: string, required: false }
+              - { label: Ngày thực hiện, name: date, widget: datetime, required: false, time_format: false }
+              - { label: Mô tả dự án, name: description, widget: text }
+              - { label: Ảnh đại diện, name: cover, widget: image }
+              - label: Album hình ảnh
+                name: gallery
+                widget: list
+                required: false
+                field: { label: Hình ảnh, name: image, widget: image }
+              - { label: Thứ tự hiển thị, name: order, widget: number, value_type: int, default: 1 }
+              - { label: Hiển thị trên website, name: published, widget: boolean, default: true }
+
+  - name: projects_livestream
+    label: 03. Livestream – Dự án
+    files:
+      - name: livestream
+        label: Danh sách dự án 03. Livestream
+        file: content/projects/livestream.json
+        format: json
+        media_folder: assets/portfolio/livestream
+        public_folder: /assets/portfolio/livestream
+        fields:
+          - label: Danh sách dự án
+            name: projects
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Tên dự án, name: title, widget: string }
+              - { label: Khách hàng / chương trình, name: client, widget: string, required: false }
+              - { label: Ngày thực hiện, name: date, widget: datetime, required: false, time_format: false }
+              - { label: Mô tả dự án, name: description, widget: text }
+              - { label: Ảnh đại diện, name: cover, widget: image }
+              - label: Album hình ảnh
+                name: gallery
+                widget: list
+                required: false
+                field: { label: Hình ảnh, name: image, widget: image }
+              - { label: Thứ tự hiển thị, name: order, widget: number, value_type: int, default: 1 }
+              - { label: Hiển thị trên website, name: published, widget: boolean, default: true }
+
+  - name: projects_events
+    label: 04. Tổ chức sự kiện – Dự án
+    files:
+      - name: events
+        label: Danh sách dự án 04. Tổ chức sự kiện
+        file: content/projects/events.json
+        format: json
+        media_folder: assets/portfolio/events
+        public_folder: /assets/portfolio/events
+        fields:
+          - label: Danh sách dự án
+            name: projects
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Tên dự án, name: title, widget: string }
+              - { label: Khách hàng / chương trình, name: client, widget: string, required: false }
+              - { label: Ngày thực hiện, name: date, widget: datetime, required: false, time_format: false }
+              - { label: Mô tả dự án, name: description, widget: text }
+              - { label: Ảnh đại diện, name: cover, widget: image }
+              - label: Album hình ảnh
+                name: gallery
+                widget: list
+                required: false
+                field: { label: Hình ảnh, name: image, widget: image }
+              - { label: Thứ tự hiển thị, name: order, widget: number, value_type: int, default: 1 }
+              - { label: Hiển thị trên website, name: published, widget: boolean, default: true }
+
+  - name: projects_design
+    label: 05. Thiết kế – Dự án
+    files:
+      - name: design
+        label: Danh sách dự án 05. Thiết kế
+        file: content/projects/design.json
+        format: json
+        media_folder: assets/portfolio/design
+        public_folder: /assets/portfolio/design
+        fields:
+          - label: Danh sách dự án
+            name: projects
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Tên dự án, name: title, widget: string }
+              - { label: Khách hàng / chương trình, name: client, widget: string, required: false }
+              - { label: Ngày thực hiện, name: date, widget: datetime, required: false, time_format: false }
+              - { label: Mô tả dự án, name: description, widget: text }
+              - { label: Ảnh đại diện, name: cover, widget: image }
+              - label: Album hình ảnh
+                name: gallery
+                widget: list
+                required: false
+                field: { label: Hình ảnh, name: image, widget: image }
+              - { label: Thứ tự hiển thị, name: order, widget: number, value_type: int, default: 1 }
+              - { label: Hiển thị trên website, name: published, widget: boolean, default: true }
+
+  - name: projects_digital_media
+    label: 06. Digital Media – Dự án
+    files:
+      - name: digital-media
+        label: Danh sách dự án 06. Digital Media
+        file: content/projects/digital-media.json
+        format: json
+        media_folder: assets/portfolio/digital-media
+        public_folder: /assets/portfolio/digital-media
+        fields:
+          - label: Danh sách dự án
+            name: projects
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Tên dự án, name: title, widget: string }
+              - { label: Khách hàng / chương trình, name: client, widget: string, required: false }
+              - { label: Ngày thực hiện, name: date, widget: datetime, required: false, time_format: false }
+              - { label: Mô tả dự án, name: description, widget: text }
+              - { label: Ảnh đại diện, name: cover, widget: image }
+              - label: Album hình ảnh
+                name: gallery
+                widget: list
+                required: false
+                field: { label: Hình ảnh, name: image, widget: image }
+              - { label: Thứ tự hiển thị, name: order, widget: number, value_type: int, default: 1 }
+              - { label: Hiển thị trên website, name: published, widget: boolean, default: true }
