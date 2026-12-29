@@ -144,7 +144,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   const dataUrl = new URL('content/site.json', window.location.href).toString();
   const assetUrl = (value) => {
     if (!value) return '';
-    const clean = String(value).replace(/^\\/+/, '');
+    const clean = String(value).replace(/^\/+/, '');
     return new URL(clean, window.location.href).toString();
   };
   const safeLink = (value, fallback) => {
@@ -213,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       }
 
       const phone = String(data.phone || '0907 450 035');
-      const digits = phone.replace(/\\D/g, '');
+      const digits = phone.replace(/\D/g, '');
       const zalo = safeLink(data.zalo_url, 'https://zalo.me/0907450035');
       const facebook = safeLink(data.facebook_url, 'https://www.facebook.com/');
       const navButton = document.querySelector('.navbtn');
