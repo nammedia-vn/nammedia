@@ -137,6 +137,111 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <section id="contact"><div class="wrap"><div class="contact"><div><div class="tag">Let's create together</div><h2>Ý tưởng của bạn.<br>Chúng tôi hiện thực hóa.</h2><p>Liên hệ NAM MEDIA & EVENT để được tư vấn và nhận báo giá.</p><p><strong>Hotline / Zalo: 0907 450 035</strong><br>Vĩnh Long, Việt Nam · Phục vụ dự án toàn quốc</p></div><div class="contact-actions"><a class="btn btn-gold" href="https://zalo.me/0907450035" target="_blank" rel="noopener">NHẮN ZALO ↗</a><a class="btn btn-line" href="tel:+84907450035">GỌI 0907 450 035</a><a class="btn btn-line" href="https://www.facebook.com/NAMNGUYENVLG/" target="_blank" rel="noopener">FACEBOOK ↗</a></div></div></div></section>
 </main>
 <footer><div class="wrap foot"><div><strong>NAM MEDIA & EVENT</strong><br>Creative · Media · Event</div><div>Hotline / Zalo: 0907 450 035</div><div>© 2026 NAM MEDIA & EVENT. All rights reserved.</div></div></footer>
+
+<!-- NAM_MEDIA_CMS_LIVE_SYNC: public site reads editable content from content/site.json -->
+<script>
+(function () {
+  const dataUrl = new URL('content/site.json', window.location.href).toString();
+  const assetUrl = (value) => {
+    if (!value) return '';
+    const clean = String(value).replace(/^\\/+/, '');
+    return new URL(clean, window.location.href).toString();
+  };
+  const safeLink = (value, fallback) => {
+    try {
+      const url = new URL(value || fallback, window.location.href);
+      return ['https:', 'http:', 'tel:'].includes(url.protocol) ? url.href : fallback;
+    } catch (_) { return fallback; }
+  };
+  fetch(dataUrl, { cache: 'no-store' })
+    .then((response) => {
+      if (!response.ok) throw new Error('Không tải được content/site.json');
+      return response.json();
+    })
+    .then((data) => {
+      const brand = document.querySelector('.brand');
+      if (brand && data.brand) {
+        brand.replaceChildren(document.createTextNode(data.brand.split('&')[0].trim() + ' '));
+        const accent = document.createElement('span');
+        accent.textContent = data.brand.includes('&') ? '&' + data.brand.split('&').slice(1).join('&') : '';
+        brand.appendChild(accent);
+      }
+
+      const hero = document.querySelector('.hero');
+      if (hero && data.hero_image) {
+        hero.style.backgroundImage = "linear-gradient(90deg,rgba(8,10,15,.98),rgba(8,10,15,.75) 55%,rgba(8,10,15,.22)),url('" + assetUrl(data.hero_image).replace(/'/g, '%27') + "')";
+      }
+      const heroTitle = document.querySelector('.hero h1');
+      if (heroTitle && (data.hero_title || data.hero_highlight)) {
+        heroTitle.replaceChildren(document.createTextNode(data.hero_title || ''));
+        if (data.hero_highlight) {
+          heroTitle.appendChild(document.createElement('br'));
+          const highlight = document.createElement('span');
+          highlight.textContent = data.hero_highlight;
+          heroTitle.appendChild(highlight);
+        }
+      }
+      const heroDescription = document.querySelector('.hero-in > p');
+      if (heroDescription && data.hero_description) heroDescription.textContent = data.hero_description;
+
+      const servicesGrid = document.querySelector('.services-grid');
+      if (servicesGrid && Array.isArray(data.services)) {
+        const sorted = data.services.slice().sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
+        servicesGrid.replaceChildren();
+        sorted.forEach((service, index) => {
+          const article = document.createElement('article');
+          article.className = 'service';
+          const img = document.createElement('img');
+          img.src = assetUrl(service.image);
+          img.alt = service.title || 'Dịch vụ NAM MEDIA';
+          const content = document.createElement('div');
+          content.className = 'service-content';
+          const number = document.createElement('div');
+          number.className = 'service-no';
+          number.textContent = String(index + 1).padStart(2, '0') + ' / ' + (service.category || 'NAM MEDIA');
+          const title = document.createElement('h3');
+          title.textContent = service.title || '';
+          const description = document.createElement('p');
+          description.textContent = service.description || '';
+          const link = document.createElement('a');
+          link.href = safeLink(data.zalo_url, 'https://zalo.me/0907450035');
+          link.textContent = 'NHẬN BÁO GIÁ ↗';
+          article.append(img, content);
+          content.append(number, title, description, link);
+          servicesGrid.appendChild(article);
+        });
+      }
+
+      const phone = String(data.phone || '0907 450 035');
+      const digits = phone.replace(/\\D/g, '');
+      const zalo = safeLink(data.zalo_url, 'https://zalo.me/0907450035');
+      const facebook = safeLink(data.facebook_url, 'https://www.facebook.com/');
+      const navButton = document.querySelector('.navbtn');
+      if (navButton) navButton.href = zalo;
+      document.querySelectorAll('.contact-actions a').forEach((link) => {
+        const label = (link.textContent || '').toUpperCase();
+        if (label.includes('ZALO')) link.href = zalo;
+        else if (label.includes('GỌI')) link.href = 'tel:+' + (digits.startsWith('0') ? '84' + digits.slice(1) : digits);
+        else if (label.includes('FACEBOOK')) link.href = facebook;
+      });
+      const contactStrong = document.querySelector('.contact strong');
+      if (contactStrong) contactStrong.textContent = 'Hotline / Zalo: ' + phone;
+      const footerHotline = document.querySelector('footer .foot > div:nth-child(2)');
+      if (footerHotline) footerHotline.textContent = 'Hotline / Zalo: ' + phone;
+      const addressLine = document.querySelector('.contact .contact-actions')?.previousElementSibling;
+      if (addressLine && data.address) {
+        const paragraphs = document.querySelectorAll('.contact .contact-actions');
+        const contactText = paragraphs.length ? paragraphs[0].previousElementSibling : null;
+        if (contactText && contactText.tagName === 'P') contactText.textContent = data.address + ' · Phục vụ dự án toàn quốc';
+      }
+      document.documentElement.dataset.cmsLoaded = 'true';
+    })
+    .catch((error) => {
+      console.warn('[NAM MEDIA CMS] Giữ nội dung dự phòng trong index.html:', error);
+    });
+})();
+</script>
+
 </body></html>
 
 
