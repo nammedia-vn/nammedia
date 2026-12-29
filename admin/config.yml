@@ -3,7 +3,7 @@ backend:
   repo: nammedia-vn/nammedia
   branch: main
   auth_type: additions
-  base_url: https://SETUP-CLOUDFLARE-WORKER-URL
+  base_url: https://sveltia-cms-additions.spring-river-a632.workers.dev
 
 media_folder: assets/portfolio
 public_folder: /assets/portfolio
