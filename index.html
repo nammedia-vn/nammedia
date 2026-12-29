@@ -283,7 +283,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  if(!grid)return;
  const assetUrl=value=>{
   if(!value)return '';
-  return new URL(String(value).replace(/^\\/+/,''),window.location.href).href;
+  let clean=String(value).trim().replace(/^\\/+/, '');
+  // CMS uploads cũ nằm trong content/projects/assets; các ảnh mới sẽ ở assets/portfolio.
+  if(clean.startsWith('content/projects/assets/portfolio/')){
+   clean=clean.replace(/^content\\/projects\\/assets\\/portfolio\\//,'content/projects/assets/portfolio/');
+  }
+  const base=window.location.origin+'/nammedia/';
+  return new URL(clean,base).href;
  };
  const fetchGroups=services.map(async ([slug,label,cover])=>{
   try{
