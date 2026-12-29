@@ -1,54 +1,54 @@
 {
   "brand": "NAM MEDIA & EVENT",
-  "hero_title": "Ý tưởng sáng tạo.",
-  "hero_highlight": "Khoảnh khắc lan tỏa.",
+  "hero_title": "Bắt Trọn Khoảnh Khắc",
+  "hero_highlight": "Sáng Tạo - Chuyên Nghiệp - Tận Tâm",
   "hero_description": "NAM MEDIA & EVENT cung cấp giải pháp hình ảnh, truyền thông và tổ chức sự kiện chuyên nghiệp — đồng hành từ ý tưởng đến sản phẩm hoàn thiện.",
   "hero_image": "assets/brand-banner.webp",
   "phone": "0907 450 035",
   "zalo_url": "https://zalo.me/0907450035",
   "facebook_url": "https://www.facebook.com/NAMNGUYENVLG/",
-  "address": "Vĩnh Long, Việt Nam",
+  "address": "133F Ngô Tùng Châu, Tân Hạnh, Vĩnh Long.",
   "services": [
     {
       "title": "Chụp ảnh",
       "category": "PHOTOGRAPHY",
       "description": "Phóng sự cưới, sự kiện, chân dung, sản phẩm và ảnh thương mại.",
-      "image": "assets/wedding-ceremony.webp",
+      "image": "/assets/portfolio/BAO08302.jpg",
       "order": 1
     },
     {
       "title": "Quay phim",
       "category": "VIDEOGRAPHY",
       "description": "Video giới thiệu, phóng sự, highlight, quảng bá và phim tư liệu.",
-      "image": "assets/church-filming.webp",
+      "image": "/assets/portfolio/DSC07548.JPG",
       "order": 2
     },
     {
       "title": "Livestream",
       "category": "LIVE PRODUCTION",
       "description": "Livestream đa máy quay, âm thanh chuyên nghiệp, đa nền tảng.",
-      "image": "assets/livestream-control.webp",
+      "image": "/assets/portfolio/20261219_185017.jpg",
       "order": 3
     },
     {
       "title": "Tổ chức sự kiện",
       "category": "EVENT PRODUCTION",
       "description": "Sân khấu, màn hình LED, âm thanh, ánh sáng và vận hành chương trình.",
-      "image": "assets/audio-setup.webp",
+      "image": "/assets/portfolio/20261223_145551.jpg",
       "order": 4
     },
     {
       "title": "Thiết kế",
       "category": "CREATIVE DESIGN",
       "description": "Nhận diện thương hiệu, banner, poster và ấn phẩm truyền thông.",
-      "image": "assets/brand-banner.webp",
+      "image": "/assets/portfolio/designer.jpg",
       "order": 5
     },
     {
       "title": "Digital Media",
       "category": "DIGITAL MEDIA",
       "description": "Xây dựng và phát triển nội dung YouTube, Facebook, TikTok.",
-      "image": "assets/media-operator.webp",
+      "image": "/assets/portfolio/social-media-image.jpg",
       "order": 6
     }
   ]
